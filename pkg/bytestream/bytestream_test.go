@@ -8,7 +8,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/matino/go-stanford-cs144/pkg/bytestream"
+	"github.com/matino/stanford-cs144-go/pkg/bytestream"
 )
 
 // state is a snapshot of everything observable about a stream except its

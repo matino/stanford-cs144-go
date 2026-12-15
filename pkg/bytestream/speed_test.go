@@ -26,7 +26,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/matino/go-stanford-cs144/pkg/bytestream"
+	"github.com/matino/stanford-cs144-go/pkg/bytestream"
 )
 
 const (
