@@ -135,15 +135,13 @@ func BenchmarkByteStream(b *testing.B) {
 		b.Run(fmt.Sprintf("pop_%d", readSize), func(b *testing.B) {
 			b.SetBytes(int64(len(data)))
 			b.ReportAllocs()
-			b.ResetTimer()
-			for i := 0; i < b.N; i++ {
+			for b.Loop() {
 				bs := bytestream.New(speedCapacity)
 				var err error
 				if out, err = transfer(bs, chunks, readSize, out[:0]); err != nil {
 					b.Fatal(err)
 				}
 			}
-			b.StopTimer()
 			if !bytes.Equal(data, out) {
 				b.Fatal("mismatch between data written and data read")
 			}
